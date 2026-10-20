@@ -46,6 +46,7 @@ Hub: https://github.com/findastra/astras-pet-os. Repository topic: `pet-app`.
 - Change unity-asset-creator, unity-assets-library and shaders-shop (`scripts/unity-asset-creator/`, `scripts/shaders-shop/`, their catalog files and guides) here first, then in the worlds that use them.
 - No item may be both a tool and a trick, so the unity-asset-creator trick (`skills/unity-asset-creator/`) is listed as `unity-asset-creator-trick` in `pet.json` and on the page. The trick's step table and `AssetChecklist.cs` must list the same steps in the same order (`test/asset-tools-test-20261019.mjs`).
 - vcc-package-manager and vrchat-avatar-upload are L2 tricks to write, not L1 tools (astras-pet-os PR #114, Astra's decision of 2026-10-19); their catalog files stay, marked `Trick to write`.
+- world-spawn-tool: step 3 builds every new world from VCC's World template and the cached SDK; a new world never copies another (no `--reference`). When gh can't sign in from Python, it falls back to the public API or prints the shell command. Never add a token workaround.
 - The tool library's local machine seed and user exports must remain outside Git.
 
 Built with Codex (GPT-6), 2026-10-08. Record each change in its own new file in `changes/` (`changes/<topic>-YYYYMMDD.md`, the hub's rule of 2026-10-21), never as a new line here. The lines that stood here before are in [changes/history-20261008-20261019.md](changes/history-20261008-20261019.md).
