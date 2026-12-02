@@ -53,7 +53,7 @@ test('every core, wrapper, input, call and event in the manifest is real, and ev
     const src = (cls) => code(read(kitsDir + cls + '.cs'));
     for (const i of k.inputs) {
       assert.ok(classes.has(i.on), `${k.id}: input ${i.name} is on one of its wrappers`);
-      const type = i.type.replace(/[[\]]/g, '\\$&');
+      const type = i.type.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       assert.match(src(i.on), new RegExp(`public ${type} ${i.name}\\b`), `${k.id}: ${i.on}.${i.name} is a public ${i.type}`);
     }
     for (const e of k.events) assert.match(src(e.on), new RegExp(`public string ${e.name} = ""`), `${k.id}: ${e.on}.${e.name} event field`);
