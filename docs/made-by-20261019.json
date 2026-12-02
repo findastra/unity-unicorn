@@ -1,6 +1,6 @@
 {
   "schema": "unity-unicorn.made-by/v1",
-  "updated": "2026-10-27",
+  "updated": "2026-12-02",
   "about": "Who made each tool Unity Unicorn lists: made by us (Astra with an AI assistant, which one and when, from the commit that added it or a repo credit line) or made by others (programs and packages Unity Unicorn uses). 'not recorded' means no commit or credit line names the assistant. The page's made-by panel shows these rows (test/made-by-test-20261019.mjs).",
   "ours": [
     {
@@ -776,6 +776,15 @@
       "first_in": "Piranesi House",
       "evidence": "https://github.com/findastra/piranesi-house/blob/master/Assets/Piranesi/Editor/HouseReview.cs",
       "state": "in Piranesi House's repo"
+    },
+    {
+      "id": "udon-kit-mover",
+      "side": "world",
+      "made_with": "Claude Opus 5.5",
+      "date": "2026-10-26",
+      "first_in": "Unity Unicorn (for Liminal Doors, Astra's Infinite Pole and Piranesi House)",
+      "evidence": "unity-unicorn PR #32, branch claude/cung-list-udon-kits-20261026",
+      "state": "on main"
     }
   ],
   "others": [
