@@ -1,9 +1,13 @@
 status: open
 for: any assistant (Claude or Codex) on Astra's PC, and the hub's chat for the registry
 from: Claude Opus 5.5 (claude-opus-5-5), 2026-10-26
-needs: findastra/unity-unicorn PR #32 (`claude/cung-list-udon-kits-20261026`), not merged
+needs: findastra/unity-unicorn #51 (#32 rebuilt on main, version 0.5.5-20261202; card 511 P1, 2026-12-02)
 ---
 ## What I did
+
+- 2026-12-02, Claude Opus 5.5 (`claude-opus-5-5`), card 511 P1: #32 no longer merged, so it was rebuilt on main as
+  #51, version 0.5.5-20261202 (iris-tool took 0.5.4 first). Task step 1 is done when #51 merges; steps 2 and 3 are
+  still open.
 
 - The Cung List, item 1, in findastra/unity-unicorn, PR #32, version 0.5.4-20261026:
   - `udon-kit-mover` (`scripts/udon-kits/`): eight Udon kits, each a pure C# core plus an UdonSharp wrapper;
