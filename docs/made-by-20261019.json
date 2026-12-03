@@ -1,6 +1,6 @@
 {
   "schema": "unity-unicorn.made-by/v1",
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "about": "Who made each tool Unity Unicorn lists: made by us (Astra with an AI assistant, which one and when, from the commit that added it or a repo credit line) or made by others (programs and packages Unity Unicorn uses). 'not recorded' means no commit or credit line names the assistant. The page's made-by panel shows these rows (test/made-by-test-20261019.mjs).",
   "ours": [
     {
@@ -325,6 +325,15 @@
       "date": "2026-10-19",
       "first_in": "Unity Unicorn",
       "evidence": "unity-unicorn commit 5e81125",
+      "state": "on main"
+    },
+    {
+      "id": "rainbow-glass-painter",
+      "side": "world",
+      "made_with": "Claude Fable 5.1",
+      "date": "2026-10-23",
+      "first_in": "The Rainbow Maker",
+      "evidence": "scripts/unity-editor/rainbow-glass-painter-20261203.cs; unity-unicorn PR #28 as rainbow-maker-tool, rebuilt on main 2026-12-03",
       "state": "on main"
     },
     {

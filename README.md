@@ -1,6 +1,6 @@
 # Unity Unicorn
 
-*By Astra.* A pet that keeps Astra's Unity and VRChat work in one place: 87 world and avatar tools, avatar plans,
+*By Astra.* A pet that keeps Astra's Unity and VRChat work in one place: 88 world and avatar tools, avatar plans,
 scene ideas, build tasks and release checks.
 
 ## Unity Stable
@@ -495,3 +495,21 @@ writing Udon scripts from scratch.
 - **Install in a world** on Astra's PC: `scripts\udon-kits\Tools\install-udon-kits-20261026.ps1 -World <folder> -RunTests -Apply`.
 - **Limits:** the real UdonSharp compile, scenes, ClientSim and networking are checked only in Unity on Astra's PC; no
   world uses the kits yet. Guide: [docs/udon-kits-20261026.md](docs/udon-kits-20261026.md).
+
+## rainbow-glass-painter (0.5.6-20261203)
+
+Gives a group of surfaces the Rainbow Maker's cut-crystal glass (Astra, 2026-10-23: "a tool that creates the glass
+texture thing for a group of surfaces like the crystal"). Material only: shape is for Astra's planned
+geographic-statue-converter, and the two together make a crystal wolf. Astra named it `rainbow-glass-painter` on
+2026-12-03: a painter (it changes the surfaces of objects that already exist), in the "props and pickups" group.
+
+- **Unity:** select objects, then Tools › Unity Unicorn › rainbow-glass-painter › Make selection crystal. Every renderer
+  under the selection gets one shared `UnityUnicorn/RainbowGlass` material (red, green and blue refract at their own
+  index through steepened facets and read the room's reflection probe, with sun glint and fire; sliders for tint,
+  refraction, color split, body opacity, facet steepness and sparkle). Meshes untouched; Undo brings the old materials
+  back. Code: `scripts/unity-editor/rainbow-glass-painter-20261203.cs` and `.shader`.
+- **Blender:** `scripts/rainbow-glass-painter/rainbow-glass-painter-20261203.py`, the same crystal as three Glass BSDFs
+  on `--mesh` files or `--selected` objects; FBX export; `--render` a check still, `--video` a turntable.
+- Guide: [docs/rainbow-glass-painter-20261203.md](docs/rainbow-glass-painter-20261203.md). Made with Claude Fable 5.1
+  (`claude-fable-5-1`), 2026-10-23, as rainbow-maker-tool (unity-unicorn#28); rebuilt on main under Astra's name with
+  Claude Opus 5.5 (`claude-opus-5-5`), 2026-12-03. Unity was not opened for the rebuild.
