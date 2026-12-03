@@ -84,3 +84,13 @@ Version `0.5.4-20261026` on its branch, `0.5.5-20261202` on `main` (iris-tool to
 - Not compiled by UdonSharp, not in a world, not playtested. Nothing is tagged or released.
 - Rebuilt on `main` 2026-12-02 (card 511 P1): Node tests 83, of which 81 pass, 1 is skipped and 1 fails, the one that
   fails on `main` too (the page's assets rows). The kit tests run in GitHub Actions; this PC has no .NET SDK.
+
+## rainbow-glass-painter · 2026-12-03
+
+Version `0.5.6-20261203`, with Claude Fable 5.1 (`claude-fable-5-1`, 2026-10-23, as rainbow-maker-tool in PR #28) and
+Claude Opus 5.5 (`claude-opus-5-5`, the rebuild on `main` under Astra's name, 2026-12-03):
+
+- `rainbow-glass-painter` (a painter: cut-crystal glass for a group of surfaces; a Unity menu, material and shader, and
+  a Blender script). Node tests 83, of which 81 pass, 1 is skipped and 1 fails, the one that fails on `main` too (the
+  page's assets rows).
+- Unity was not opened for the rebuild, and the tool is in no world yet. Nothing is tagged or released.

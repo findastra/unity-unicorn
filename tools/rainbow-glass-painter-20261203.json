@@ -1,0 +1,17 @@
+{
+  "schema": "unity-unicorn.tool-catalog/v1",
+  "tools": [
+    {
+      "id": "rainbow-glass-painter",
+      "name": "rainbow-glass-painter-20261203.json",
+      "kind": "Editor",
+      "description": "Give a group of surfaces the Rainbow Maker's cut-crystal glass without changing their shape: in Unity, one menu puts a shared crystal material on every selected renderer (three-color refraction, sun sparkle, sliders); a Blender script makes the same crystal for renders and exports.",
+      "source_path": "scripts/unity-editor/rainbow-glass-painter-20261203.cs",
+      "command_template": "Unity menu: Tools > Unity Unicorn > rainbow-glass-painter > Make selection crystal. Blender: blender --background --python scripts/rainbow-glass-painter/rainbow-glass-painter-20261203.py -- --mesh \"<file>\" --out \"<folder>\" --render",
+      "requirements": [
+        "Unity 2022.3 Built-in Render Pipeline; install the editor script and rainbow-glass-painter-20261203.shader.",
+        "A baked reflection probe in the room for the glass to look through."
+      ]
+    }
+  ]
+}
