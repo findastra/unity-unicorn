@@ -3,7 +3,19 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { join as joinPath } from 'node:path';
 import vm from 'node:vm';
+
+// Private words (Astra's legal name and the like) live only on her PC, never in a repo (her rule; the hub's
+// scripts/private-words-20261203.mjs). Where that list exists these checks use it; elsewhere they check paths only.
+const PRIVATE_WORDS = (() => {
+  try { return JSON.parse(readFileSync(joinPath(homedir(), '.astras-pet-os', 'private-words-20261203.json'), 'utf8')).words || []; }
+  catch { return []; }
+})();
+const escapeWord = (w) => String(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const privatePattern = PRIVATE_WORDS.length
+  ? new RegExp(`(?<![A-Za-z0-9])(?:${PRIVATE_WORDS.map(escapeWord).join('|')})(?![A-Za-z0-9])`, 'i') : null;
 
 const read = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const html = read('unity-unicorn-20261008.html');
@@ -212,5 +224,7 @@ test('the vine tool is registered: pet.json, the catalog file and the tool libra
   assert.equal(card.source_path, 'scripts/unity-editor/vine-spawn-with-trumpet-flowers-20261019.cs');
   assert.ok(html.includes(`"description": ${JSON.stringify(card.description)}`), 'the tool library card has the same summary');
   assert.ok(cs.includes('[MenuItem("Tools/Unity Unicorn/vine-spawn-with-trumpet-flowers"'));
-  assert.doesNotMatch(cs + read('test/unity/vine-spawn-smoke-test-20261019.cs'), /[A-Z]:\\\\Users|\/Users\/|audra/i, 'no machine paths');
+  const vineText = cs + read('test/unity/vine-spawn-smoke-test-20261019.cs');
+  assert.doesNotMatch(vineText, /[A-Z]:\\\\Users|\/Users\//i, 'no machine paths');
+  if (privatePattern) assert.doesNotMatch(vineText, privatePattern, 'no private words');
 });
